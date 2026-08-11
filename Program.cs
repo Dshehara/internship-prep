@@ -1,46 +1,100 @@
-﻿BankAccount acc = new BankAccount("Dilmi", 1000);
-acc.Deposit(500);
-acc.Withdraw(200);
-acc.PrintBalance();
+﻿Circle c = new Circle("red", 5);
+Rectangle r = new Rectangle("blue", 4, 6);
+Triangle t = new Triangle("green", 3, 8);
 
-//acc.Balance = -99999;
+c.Display();
+r.Display();
+t.Display();
 
+Console.WriteLine(c.GetColor());
+Console.WriteLine(c.Area());
 
-class BankAccount
+interface IShape
 {
-    public string Owner;
-    private double Balance;
+    double Area();
+}
 
-    public BankAccount(string owner, double balance)
+class Shape
+{
+    protected string Color; 
+    public  Shape(string color)
     {
-        Owner = owner;
-        Balance = balance;
+        Color = color;
     }
 
-    public void Deposit(double amount)
+    public string GetColor()
     {
-        if (amount <= 0)
-        {
-            Console.WriteLine("Deposit amount must be positive.");
-            return;
-        }
-        Balance += amount;
-        Console.WriteLine("Deposited "+ amount + " . New balance: " + Balance);
+       return  Color;
     }
 
-    public void Withdraw(double amount)
+    public virtual void Display()
     {
-        if (amount > Balance)
-        {
-            Console.WriteLine("Insufficient funds.");
-            return;
-        }
-        Balance -= amount;
-        Console.WriteLine("Withdraw "+ amount + " . New balance: " + Balance);
+        Console.WriteLine("I am a " + Color + " shape");
     }
 
-    public void PrintBalance()
+}
+
+class Circle : Shape, IShape
+{
+    public double Radius;
+
+    public Circle(string color, double radius) : base(color)
     {
-      Console.WriteLine("Owner : "+ Owner + " ,  Balance: " + Balance);  
+        Radius = radius;
     }
+
+    public double Area()
+    {
+        return 3.14 * Radius * Radius;
+    }
+
+    public override void Display()
+    {
+        Console.WriteLine("I am a " + Color +" Circle with radius " + Radius + " , area: " + Area());
+    }
+}
+
+class Rectangle : Shape, IShape
+{
+    public double Width;
+    public double Height;
+
+    public Rectangle(string color, double width, double height) :base(color)
+    {
+        Width = width;
+        Height = height;
+    }
+
+    public double Area()
+    {
+        return Width * Height;
+    }
+
+    public override void Display()
+    {
+        Console.WriteLine("I am a " + Color +" Rectraingle with width " + Width + " , height " + Height + " , area: " + Area());
+    }
+}
+
+class Triangle : Shape, IShape
+{
+    public double Base;
+    public double Height;
+
+    public Triangle(string color, double base1, double height) : base(color)
+    {
+        Base = base1;
+        Height =height;
+    }
+
+public double Area()
+    {
+        return 0.5 * Base * Height;
+    }
+
+    public override void Display()
+    {
+        Console.WriteLine("I am a " + Color +" Traigle with base " + Base + " , height " + Height + " , area: " + Area());
+    }
+
 }
