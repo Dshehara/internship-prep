@@ -1,100 +1,65 @@
-﻿Circle c = new Circle("red", 5);
-Rectangle r = new Rectangle("blue", 4, 6);
-Triangle t = new Triangle("green", 3, 8);
-
-c.Display();
-r.Display();
-t.Display();
-
-Console.WriteLine(c.GetColor());
-Console.WriteLine(c.Area());
-
-interface IShape
+﻿Console.WriteLine("---Test 1 : Invalid number ---");
+try
 {
-    double Area();
+    string input = "abc";
+    int number = int.Parse(input);
+    Console.WriteLine("Pased: " + number);
+}
+catch (Exception ex)
+{
+    Console.WriteLine("Error caught: " + ex.Message);
+}
+finally
+{
+    Console.WriteLine("Test 1 finished.");
 }
 
-class Shape
+Console.WriteLine("\n---Test 2: valid number---");
+try
 {
-    protected string Color; 
-    public  Shape(string color)
-    {
-        Color = color;
-    }
-
-    public string GetColor()
-    {
-       return  Color;
-    }
-
-    public virtual void Display()
-    {
-        Console.WriteLine("I am a " + Color + " shape");
-    }
+    string input = "42";
+    int number = int.Parse(input);
+    Console.WriteLine("Parsed: " + number);
 
 }
-
-class Circle : Shape, IShape
+catch (Exception ex)
 {
-    public double Radius;
-
-    public Circle(string color, double radius) : base(color)
-    {
-        Radius = radius;
-    }
-
-    public double Area()
-    {
-        return 3.14 * Radius * Radius;
-    }
-
-    public override void Display()
-    {
-        Console.WriteLine("I am a " + Color +" Circle with radius " + Radius + " , area: " + Area());
-    }
+    Console.WriteLine("Error caught: " + ex.Message);
+}
+finally
+{
+    Console.WriteLine("Test 2 finished.");
 }
 
-class Rectangle : Shape, IShape
+Console.WriteLine("\n---Test 3: Divided by zero---");
+try
 {
-    public double Width;
-    public double Height;
-
-    public Rectangle(string color, double width, double height) :base(color)
-    {
-        Width = width;
-        Height = height;
-    }
-
-    public double Area()
-    {
-        return Width * Height;
-    }
-
-    public override void Display()
-    {
-        Console.WriteLine("I am a " + Color +" Rectraingle with width " + Width + " , height " + Height + " , area: " + Area());
-    }
+    int a = 10;
+    int b = 0;
+    int result = a/b;
+    Console.WriteLine("Result: " + result);
+}
+catch (Exception ex)
+{
+    Console.WriteLine("Error caught: " +ex.Message);
+}
+finally
+{
+    Console.WriteLine("Test 3 finished.");
 }
 
-class Triangle : Shape, IShape
+try
 {
-    public double Base;
-    public double Height;
-
-    public Triangle(string color, double base1, double height) : base(color)
-    {
-        Base = base1;
-        Height =height;
-    }
-
-public double Area()
-    {
-        return 0.5 * Base * Height;
-    }
-
-    public override void Display()
-    {
-        Console.WriteLine("I am a " + Color +" Traigle with base " + Base + " , height " + Height + " , area: " + Area());
-    }
-
+    List<int> numbers = new List<int>() { 1, 2, 3, };
+    Console.WriteLine(numbers[10]);
 }
+catch (Exception error)
+{
+    Console.WriteLine("Could not get item: " + error.Message);
+}
+finally
+{
+    Console.WriteLine("Test finished.");
+}
+    
+
